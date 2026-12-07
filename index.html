@@ -4,13 +4,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-    <title>Slengman Engenharia</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <title>Slengman Engenharia | Laudos, Projetos e Perícia Elétrica</title>
+    <meta name="description"
+        content="Engenharia elétrica em Poá e Grande São Paulo: laudos técnicos, termografia, prontuário NR-10, projetos em AutoCAD, montagem de QGBT, qualidade de energia e perícia técnica com ART.">
+    <meta name="theme-color" content="#0b132b">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Slengman Engenharia | Laudos, Projetos e Perícia Elétrica">
+    <meta property="og:description"
+        content="Laudos, projetos, perícia técnica e adequação à NR-10 com mais de 15 anos de experiência prática.">
+    <meta property="og:image" content="assets/img/slengman_logo_header.png">
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Marca que o JS está ativo (as animações de entrada só escondem conteúdo se o JS rodar) -->
+    <script>document.documentElement.classList.add('js');</script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Configuração de Cores Baseadas nas Referências -->
-    <!-- AOS CSS (Para Animações de Scroll) -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -29,13 +42,382 @@
         }
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+        :root {
+            --ease-out: cubic-bezier(.22, 1, .36, 1);
+        }
 
-        .bg-hero-pattern {
+        /* Evita rolagem lateral causada por elementos animando de fora da tela */
+        html,
+        body {
+            overflow-x: clip;
+        }
+
+        ::selection {
+            background: #f97316;
+            color: #fff;
+        }
+
+        /* ===== Barra de progresso de leitura ===== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 60;
+            transform: scaleX(0);
+            transform-origin: left;
+            background: linear-gradient(90deg, #f97316, #fbbf24);
+        }
+
+        /* ===== Cabeçalho que encolhe ao rolar ===== */
+        #site-header {
+            transition: background-color .3s, box-shadow .3s;
+        }
+
+        #site-header .header-inner,
+        #site-header .header-logo {
+            transition: height .4s var(--ease-out);
+        }
+
+        #site-header.is-scrolled {
+            background-color: rgba(255, 255, 255, .97);
+            box-shadow: 0 12px 30px -12px rgba(11, 19, 43, .3);
+        }
+
+        #site-header.is-scrolled .header-inner {
+            height: 4.5rem;
+        }
+
+        #site-header.is-scrolled .header-logo {
+            height: 3rem;
+        }
+
+        /* Sublinhado animado do menu */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2px;
+            background: #f97316;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform .35s var(--ease-out);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.is-active::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav-link.is-active {
+            color: #f97316;
+        }
+
+        /* Menu mobile: totalmente oculto quando fechado (sem sombra vazando nem foco por Tab) */
+        #mobile-menu {
+            visibility: hidden;
+            transition: transform .4s var(--ease-out), visibility 0s linear .4s;
+        }
+
+        #mobile-menu.is-open {
+            visibility: visible;
+            transition: transform .4s var(--ease-out), visibility 0s;
+        }
+
+        /* Menu mobile: links entram em cascata */
+        #mobile-menu .mobile-link {
+            opacity: 0;
+            transform: translateX(32px);
+            transition: opacity .4s var(--ease-out), transform .5s var(--ease-out), color .2s;
+        }
+
+        #mobile-menu.is-open .mobile-link {
+            opacity: 1;
+            transform: none;
+            transition-delay: calc(var(--i, 0) * 70ms + 120ms);
+        }
+
+        /* ===== Botões ===== */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .35) 50%, transparent 70%);
+            transform: translateX(-120%);
+            transition: transform .8s var(--ease-out);
+        }
+
+        .btn-shine:hover::before {
+            transform: translateX(120%);
+        }
+
+        /* ===== Hero ===== */
+        .hero-bg {
+            position: absolute;
+            inset: 0;
             background-color: #0b132b;
-            background-image: linear-gradient(rgba(11, 19, 43, 0.85), rgba(11, 19, 43, 0.95)), url('https://images.unsplash.com/photo-1541888086425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-image: url('https://images.unsplash.com/photo-1541888086425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
             background-size: cover;
             background-position: center;
+            animation: kenburns 26s ease-in-out infinite alternate;
+        }
+
+        @keyframes kenburns {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.12) translate(-1.5%, -1%);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, rgba(11, 19, 43, .97) 0%, rgba(11, 19, 43, .9) 45%, rgba(11, 19, 43, .65) 100%);
+        }
+
+        /* Malha estilo "planta técnica" */
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
+            background-size: 56px 56px;
+            -webkit-mask-image: radial-gradient(ellipse at 75% 40%, #000 5%, transparent 70%);
+            mask-image: radial-gradient(ellipse at 75% 40%, #000 5%, transparent 70%);
+            animation: grid-move 18s linear infinite;
+        }
+
+        @keyframes grid-move {
+            to {
+                background-position: 56px 56px;
+            }
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 560px;
+            height: 560px;
+            right: -140px;
+            top: 5%;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(249, 115, 22, .32), transparent 65%);
+            filter: blur(10px);
+            animation: float 11s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-50px, 40px);
+            }
+        }
+
+        /* Pulso de "energia" percorrendo a base do hero */
+        .energy-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 3px;
+            background-image: linear-gradient(90deg, transparent, #f97316, #fbbf24, transparent);
+            background-size: 40% 100%;
+            background-repeat: no-repeat;
+            animation: energy 3.5s var(--ease-out) infinite;
+        }
+
+        @keyframes energy {
+            from {
+                background-position: -70% 0;
+            }
+
+            to {
+                background-position: 170% 0;
+            }
+        }
+
+        /* Entrada em cascata do conteúdo do hero */
+        .hero-anim {
+            opacity: 0;
+            animation: hero-in 1s var(--ease-out) forwards;
+            animation-delay: calc(var(--i, 0) * 130ms + 150ms);
+        }
+
+        @keyframes hero-in {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        /* Destaque com traço desenhado */
+        .hl {
+            color: #f97316;
+            background-image: linear-gradient(rgba(249, 115, 22, .35), rgba(249, 115, 22, .35));
+            background-repeat: no-repeat;
+            background-position: 0 92%;
+            background-size: 0% .12em;
+            -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+            animation: draw .9s var(--ease-out) 1.1s forwards;
+        }
+
+        @keyframes draw {
+            to {
+                background-size: 100% .12em;
+            }
+        }
+
+        /* Indicador de rolagem */
+        .scroll-cue span {
+            animation: cue 1.8s ease-in-out infinite;
+        }
+
+        @keyframes cue {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(14px);
+                opacity: 0;
+            }
+        }
+
+        /* Fundo quadriculado sutil para blocos escuros */
+        .blueprint {
+            background-image:
+                linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+
+        .float-slow {
+            animation: float-y 6s ease-in-out infinite;
+        }
+
+        @keyframes float-y {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* ===== Revelação ao rolar (substitui o AOS) ===== */
+        .lift {
+            transition: translate .4s var(--ease-out), box-shadow .4s var(--ease-out);
+        }
+
+        @media (hover: hover) {
+            .lift:hover {
+                translate: 0 -8px;
+            }
+        }
+
+        html.js [data-reveal] {
+            opacity: 0;
+            transition:
+                opacity .9s var(--ease-out) var(--d, 0ms),
+                transform .9s var(--ease-out) var(--d, 0ms),
+                translate .4s var(--ease-out),
+                box-shadow .4s var(--ease-out);
+        }
+
+        html.js [data-reveal="fade-up"] {
+            transform: translateY(40px);
+        }
+
+        html.js [data-reveal="fade-left"] {
+            transform: translateX(48px);
+        }
+
+        html.js [data-reveal="fade-right"] {
+            transform: translateX(-48px);
+        }
+
+        html.js [data-reveal="grow-x"] {
+            opacity: 1;
+            transform: scaleX(0);
+        }
+
+        html.js [data-reveal].is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Moldura da foto se desloca no hover */
+        .foto-col:hover #sobre-moldura {
+            transform: translate(-10px, 10px);
+        }
+
+        /* ===== FAQ ===== */
+        .faq-item {
+            transition: background-color .3s, box-shadow .3s, border-color .3s;
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 14px 30px -16px rgba(11, 19, 43, .35);
+        }
+
+        .faq-item[open] {
+            background-color: #fff;
+            border-left-color: #f97316;
+            box-shadow: 0 18px 40px -20px rgba(11, 19, 43, .4);
+        }
+
+        .faq-item[open]>div {
+            animation: faq-in .5s var(--ease-out);
+        }
+
+        @keyframes faq-in {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
         }
 
         /* Animação do Carrossel de Marcas */
@@ -51,9 +433,60 @@
             animation: scroll 30s forwards linear infinite;
         }
 
+        .scroller:hover .scroller__inner {
+            animation-play-state: paused;
+        }
+
         @keyframes scroll {
             to {
                 transform: translate(calc(-50% - 1rem));
+            }
+        }
+
+        /* Respeita usuários que preferem menos movimento */
+        @media (prefers-reduced-motion: reduce) {
+            .scroller__inner {
+                animation: none;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .scroller__inner [aria-hidden="true"] {
+                display: none;
+            }
+
+            html.scroll-behavior {
+                scroll-behavior: auto;
+            }
+
+            .hero-bg,
+            .hero-grid,
+            .hero-glow,
+            .energy-line,
+            .float-slow,
+            .scroll-cue span {
+                animation: none;
+            }
+
+            .hero-anim {
+                opacity: 1;
+                animation: none;
+            }
+
+            .hl {
+                animation: none;
+                background-size: 100% .12em;
+            }
+
+            html.js [data-reveal] {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            #mobile-menu .mobile-link {
+                opacity: 1;
+                transform: none;
             }
         }
 
@@ -78,6 +511,8 @@
 
         .scroll-behavior {
             scroll-behavior: smooth;
+            /* Compensa a altura do cabeçalho fixo ao navegar pelas âncoras */
+            scroll-padding-top: 6.5rem;
         }
     </style>
 </head>
@@ -85,31 +520,34 @@
 <body class="bg-white text-gray-800 antialiased flex flex-col min-h-screen">
 
     <!-- Cabeçalho -->
-    <header class="bg-white shadow-md border-b-4 border-eng-orange sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <header id="site-header" class="bg-white shadow-md border-b-4 border-eng-orange fixed top-0 inset-x-0 z-50">
+        <div class="header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
             <!-- Logo -->
-            <div class="flex-shrink-0 z-50">
-                <img src="/assets/img/slengman_logo_header.png" alt="Slengman Engenharia Logo"
-                    class="h-16 w-auto object-contain">
-            </div>
+            <a href="#topo" class="flex-shrink-0 z-50" aria-label="Slengman Engenharia - voltar ao início">
+                <img src="assets/img/slengman_logo_header.png" alt="Slengman Engenharia"
+                    class="header-logo h-16 w-auto object-contain">
+            </a>
 
             <!-- Menu Desktop -->
             <nav class="hidden md:flex items-center space-x-8">
                 <a href="#sobre"
-                    class="text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Sobre</a>
+                    class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Sobre</a>
                 <a href="#servicos"
-                    class="text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Serviços</a>
+                    class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Serviços</a>
                 <a href="#faq"
-                    class="text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">FAQ</a>
+                    class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">FAQ</a>
                 <a href="#contato"
-                    class="bg-eng-orange hover:bg-orange-600 text-white px-6 py-3 font-bold uppercase text-sm tracking-wider transition-colors shadow-lg">
+                    class="btn-shine bg-eng-orange hover:bg-orange-600 text-white px-6 py-3 font-bold uppercase text-sm tracking-wider transition-colors shadow-lg">
                     Orçamento
                 </a>
             </nav>
 
             <!-- Botão Menu Mobile -->
             <div class="md:hidden flex items-center z-50">
-                <button id="mobile-menu-button" class="text-eng-blue hover:text-eng-orange focus:outline-none">
+                <button id="mobile-menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"
+                    aria-controls="mobile-menu"
+                    class="text-eng-blue hover:text-eng-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-eng-orange">
                     <svg class="h-8 w-8 transition-transform duration-300" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor" id="menu-icon">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -124,6 +562,8 @@
             class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden pt-24 flex flex-col items-center space-y-6 border-t-4 border-eng-orange shadow-2xl">
             <a href="#sobre" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Sobre a
                 Empresa</a>
+            <a href="#especialidades"
+                class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Especialidades</a>
             <a href="#servicos" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Serviços</a>
             <a href="#faq" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Dúvidas (FAQ)</a>
             <a href="#contato"
@@ -132,39 +572,83 @@
         </div>
     </header>
 
-    <main class="flex-grow">
+    <main class="flex-grow pt-[100px]">
         <!-- Hero Section -->
-        <section class="bg-hero-pattern text-white py-24 md:py-32 px-4 sm:px-6 lg:px-8 flex items-center">
-            <div class="max-w-7xl mx-auto w-full md:flex md:items-center">
+        <section id="topo"
+            class="relative isolate overflow-hidden bg-eng-blue text-white py-24 md:py-36 px-4 sm:px-6 lg:px-8 flex items-center">
+            <!-- Camadas de fundo animadas -->
+            <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+                <div class="hero-bg"></div>
+                <div class="hero-overlay"></div>
+                <div class="hero-grid"></div>
+                <div class="hero-glow"></div>
+            </div>
+            <div class="energy-line" aria-hidden="true"></div>
+
+            <div class="max-w-7xl mx-auto w-full min-w-0 md:flex md:items-center">
                 <div class="md:w-2/3">
-                    <p
-                        class="text-eng-orange font-bold uppercase tracking-widest mb-2 border-l-4 border-eng-orange pl-3">
-                        SOLUÇÕES DE ALTA PERFORMANCE</p>
-                    <h1
-                        class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 md:mb-6 leading-tight">
-                        A BASE SÓLIDA E SEGURA PARA O SEU PROJETO ELÉTRICO.
+                    <p class="hero-anim text-eng-orange font-bold uppercase tracking-widest mb-4 border-l-4 border-eng-orange pl-3"
+                        style="--i:0">
+                        Soluções de alta performance</p>
+                    <h1 class="hero-anim text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 md:mb-6 leading-tight"
+                        style="--i:1">
+                        A BASE <span class="hl">SÓLIDA E SEGURA</span> PARA O SEU PROJETO ELÉTRICO.
                     </h1>
-                    <p class="text-base sm:text-lg md:text-xl text-gray-300 mb-8 md:mb-10 max-w-2xl leading-relaxed">
+                    <p class="hero-anim text-base sm:text-lg md:text-xl text-gray-300 mb-8 md:mb-10 max-w-2xl leading-relaxed"
+                        style="--i:2">
                         Da perícia técnica à montagem de painéis complexos. Entregamos gerenciamento de ponta a ponta
                         para garantir que a sua obra funcione com máxima eficiência e dentro do prazo.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="hero-anim flex flex-col sm:flex-row gap-4" style="--i:3">
                         <a href="#contato"
-                            class="text-center bg-eng-orange hover:bg-orange-600 text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors shadow-lg">
+                            class="btn-shine group flex items-center justify-center gap-3 bg-eng-orange hover:bg-orange-600 text-white font-bold py-4 px-8 uppercase tracking-wide transition-all shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40">
                             Solicitar Orçamento
+                            <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
                         </a>
                         <a href="#servicos"
-                            class="text-center bg-transparent border-2 border-white hover:bg-white hover:text-eng-blue text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors">
+                            class="text-center bg-white/5 backdrop-blur-sm border-2 border-white/80 hover:bg-white hover:text-eng-blue hover:border-white text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors">
                             Nossos Serviços
                         </a>
                     </div>
+
+                    <!-- Credenciais -->
+                    <dl class="hero-anim mt-12 grid grid-cols-3 gap-4 sm:gap-8 max-w-xl border-t border-white/15 pt-8"
+                        style="--i:4">
+                        <div>
+                            <dt class="sr-only">Experiência</dt>
+                            <dd class="text-2xl sm:text-4xl font-extrabold text-white"><span data-count="15">15</span><span
+                                    class="text-eng-orange">+</span></dd>
+                            <dd class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Anos de campo</dd>
+                        </div>
+                        <div>
+                            <dt class="sr-only">Responsabilidade técnica</dt>
+                            <dd class="text-2xl sm:text-4xl font-extrabold text-white">ART</dd>
+                            <dd class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">Em todos os laudos</dd>
+                        </div>
+                        <div>
+                            <dt class="sr-only">Normas</dt>
+                            <dd class="text-2xl sm:text-4xl font-extrabold text-white">NR-10</dd>
+                            <dd class="text-xs sm:text-sm text-gray-400 uppercase tracking-wider mt-1">e NBRs</dd>
+                        </div>
+                    </dl>
                 </div>
             </div>
+
+            <!-- Indicador de rolagem -->
+            <a href="#especialidades" aria-label="Rolar para as especialidades"
+                class="scroll-cue hero-anim absolute bottom-8 left-1/2 -ml-3.5 hidden md:flex w-7 h-11 border-2 border-white/40 hover:border-eng-orange rounded-full justify-center pt-2 transition-colors"
+                style="--i:6">
+                <span class="block w-1 h-2 bg-eng-orange rounded-full"></span>
+            </a>
         </section>
 
         <!-- Carrossel de Parceiros/Marcas (Corrigido Tamanho e Responsividade) -->
         <section class="py-12 bg-white border-b border-gray-100 overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center" data-aos="fade-in">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center" data-reveal="fade-up">
                 <p class="text-sm font-bold text-gray-400 uppercase tracking-widest">Trabalhamos com as Melhores Marcas
                     do Mercado</p>
             </div>
@@ -174,49 +658,49 @@
 
                     <!-- Logo 1 -->
                     <li class="flex-shrink-0">
-                        <img src="/assets/img/weg_logo.webp" alt="WEG"
+                        <img loading="lazy" decoding="async" src="assets/img/weg_logo.webp" alt="WEG"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <!-- Logo 2 (Siemens costuma ser mais horizontal, deixei levemente menor na proporção) -->
                     <li class="flex-shrink-0">
-                        <img src="/assets/img/siemens_logo.webp" alt="Siemens"
+                        <img loading="lazy" decoding="async" src="assets/img/siemens_logo.webp" alt="Siemens"
                             class="h-12 sm:h-16 md:h-20 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <!-- Logo 3 -->
                     <li class="flex-shrink-0">
-                        <img src="/assets/img/schneider_logo.webp" alt="Schneider Electric"
+                        <img loading="lazy" decoding="async" src="assets/img/schneider_logo.webp" alt="Schneider Electric"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <!-- Logo 4 -->
                     <li class="flex-shrink-0">
-                        <img src="/assets/img/steck_logo.png" alt="Steck"
+                        <img loading="lazy" decoding="async" src="assets/img/steck_logo.png" alt="Steck"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <!-- Logo 5 -->
                     <li class="flex-shrink-0">
-                        <img src="/assets/img/metaltex_logo.webp" alt="Metaltex"
+                        <img loading="lazy" decoding="async" src="assets/img/metaltex_logo.webp" alt="Metaltex"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
 
                     <!-- DUPLICAÇÃO PARA O EFEITO DE SCROLL INFINITO -->
                     <li class="flex-shrink-0" aria-hidden="true">
-                        <img src="/assets/img/weg_logo.webp" alt="WEG"
+                        <img loading="lazy" decoding="async" src="assets/img/weg_logo.webp" alt="WEG"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <li class="flex-shrink-0" aria-hidden="true">
-                        <img src="/assets/img/siemens_logo.webp" alt="Siemens"
+                        <img loading="lazy" decoding="async" src="assets/img/siemens_logo.webp" alt="Siemens"
                             class="h-12 sm:h-16 md:h-20 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <li class="flex-shrink-0" aria-hidden="true">
-                        <img src="/assets/img/schneider_logo.webp" alt="Schneider Electric"
+                        <img loading="lazy" decoding="async" src="assets/img/schneider_logo.webp" alt="Schneider Electric"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <li class="flex-shrink-0" aria-hidden="true">
-                        <img src="/assets/img/steck_logo.png" alt="Steck"
+                        <img loading="lazy" decoding="async" src="assets/img/steck_logo.png" alt="Steck"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                     <li class="flex-shrink-0" aria-hidden="true">
-                        <img src="/assets/img/metaltex_logo.webp" alt="Metaltex"
+                        <img loading="lazy" decoding="async" src="assets/img/metaltex_logo.webp" alt="Metaltex"
                             class="h-16 sm:h-20 md:h-24 w-auto max-w-[150px] md:max-w-[200px] object-contain grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer">
                     </li>
                 </ul>
@@ -226,9 +710,9 @@
         <!-- Serviços com Animação -->
         <section id="especialidades" class="py-24 bg-eng-gray overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight" data-aos="fade-up">
+                <h2 class="text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight" data-reveal="fade-up">
                     Nossas Especialidades</h2>
-                <div class="h-1 w-20 bg-eng-orange mx-auto mb-16" data-aos="fade-up"></div>
+                <div class="h-1 w-20 bg-eng-orange mx-auto mb-16" data-reveal="grow-x" data-delay="250"></div>
             </div>
 
             <div class="max-w-7xl mx-auto pl-4 sm:px-6 lg:px-8">
@@ -237,11 +721,13 @@
                     class="flex md:grid md:grid-cols-3 gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-8 md:pb-0 hide-scrollbar cursor-grab active:cursor-grabbing">
 
                     <!-- Pilar 1: Laudos e Inspeções -->
-                    <div class="bg-white p-10 border-t-4 border-eng-orange shadow-md hover:shadow-2xl transition-all duration-300 text-left group w-[85vw] sm:w-[350px] md:w-auto flex-none snap-center"
-                        data-aos="fade-up" data-aos-delay="100">
+                    <div class="lift relative overflow-hidden bg-white p-10 border-t-4 border-eng-orange shadow-md hover:shadow-2xl text-left group w-[85vw] sm:w-[350px] md:w-auto flex-none snap-center"
+                        data-reveal="fade-up" data-delay="100">
+                        <span class="absolute top-6 right-8 text-6xl font-extrabold text-gray-100 select-none transition-colors duration-500 group-hover:text-orange-100" aria-hidden="true">01</span>
+                        <span class="absolute bottom-0 left-0 h-1 w-0 bg-eng-orange transition-all duration-500 group-hover:w-full" aria-hidden="true"></span>
                         <!-- Ícone de Documento/Laudo -->
                         <div
-                            class="w-16 h-16 bg-orange-50 text-eng-orange flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                            class="relative w-16 h-16 bg-orange-50 text-eng-orange flex items-center justify-center mb-8 transition-all duration-500 group-hover:bg-eng-orange group-hover:text-white group-hover:rotate-3 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-orange-500/30">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                     d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -254,11 +740,13 @@
                     </div>
 
                     <!-- Pilar 2: Consultoria e Projetos -->
-                    <div class="bg-white p-10 border-t-4 border-eng-orange shadow-md hover:shadow-2xl transition-all duration-300 text-left group w-[85vw] sm:w-[350px] md:w-auto flex-none snap-center"
-                        data-aos="fade-up" data-aos-delay="200">
+                    <div class="lift relative overflow-hidden bg-white p-10 border-t-4 border-eng-orange shadow-md hover:shadow-2xl text-left group w-[85vw] sm:w-[350px] md:w-auto flex-none snap-center"
+                        data-reveal="fade-up" data-delay="200">
+                        <span class="absolute top-6 right-8 text-6xl font-extrabold text-gray-100 select-none transition-colors duration-500 group-hover:text-orange-100" aria-hidden="true">02</span>
+                        <span class="absolute bottom-0 left-0 h-1 w-0 bg-eng-orange transition-all duration-500 group-hover:w-full" aria-hidden="true"></span>
                         <!-- Ícone de Lâmpada/Inteligência -->
                         <div
-                            class="w-16 h-16 bg-orange-50 text-eng-orange flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                            class="relative w-16 h-16 bg-orange-50 text-eng-orange flex items-center justify-center mb-8 transition-all duration-500 group-hover:bg-eng-orange group-hover:text-white group-hover:rotate-3 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-orange-500/30">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                     d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
@@ -271,11 +759,13 @@
                     </div>
 
                     <!-- Pilar 3: Perícia Técnica -->
-                    <div class="bg-white p-10 border-t-4 border-eng-orange shadow-md hover:shadow-2xl transition-all duration-300 text-left group w-[85vw] sm:w-[350px] md:w-auto flex-none snap-center"
-                        data-aos="fade-up" data-aos-delay="300">
+                    <div class="lift relative overflow-hidden bg-white p-10 border-t-4 border-eng-orange shadow-md hover:shadow-2xl text-left group w-[85vw] sm:w-[350px] md:w-auto flex-none snap-center"
+                        data-reveal="fade-up" data-delay="300">
+                        <span class="absolute top-6 right-8 text-6xl font-extrabold text-gray-100 select-none transition-colors duration-500 group-hover:text-orange-100" aria-hidden="true">03</span>
+                        <span class="absolute bottom-0 left-0 h-1 w-0 bg-eng-orange transition-all duration-500 group-hover:w-full" aria-hidden="true"></span>
                         <!-- Ícone de Lupa/Investigação -->
                         <div
-                            class="w-16 h-16 bg-orange-50 text-eng-orange flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-300">
+                            class="relative w-16 h-16 bg-orange-50 text-eng-orange flex items-center justify-center mb-8 transition-all duration-500 group-hover:bg-eng-orange group-hover:text-white group-hover:rotate-3 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-orange-500/30">
                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                     d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
@@ -291,7 +781,7 @@
 
                 <!-- Indicador visual mobile -->
                 <div class="md:hidden mt-6 text-gray-500 font-semibold text-sm flex justify-center items-center gap-2 pr-4"
-                    data-aos="fade-up">
+                    data-reveal="fade-up">
                     <svg class="w-5 h-5 animate-pulse text-eng-orange" fill="none" stroke="currentColor"
                         viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -308,34 +798,40 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
                     <!-- Coluna de Imagem -->
-                    <div class="relative order-2 lg:order-1 mt-8 lg:mt-0" data-aos="fade-up" data-aos-duration="1000">
+                    <div class="foto-col relative order-2 lg:order-1 mt-8 lg:mt-0" data-reveal="fade-up">
                         <!-- Retângulo decorativo (Aparece apenas em telas grandes) -->
                         <div
-                            class="absolute -bottom-4 -left-4 w-full h-full border-4 border-eng-orange z-0 hidden lg:block">
+                            class="absolute -bottom-4 -left-4 w-full h-full border-4 border-eng-orange z-0 hidden lg:block transition-transform duration-700 ease-out" id="sobre-moldura">
                         </div>
 
                         <!-- Altura dinâmica: menor no celular (h-72) e grande no desktop (h-[500px]) -->
                         <div
                             class="bg-eng-gray w-full h-72 sm:h-96 lg:h-[500px] z-10 relative shadow-xl overflow-hidden group">
                             <!-- Imagem: 100% colorida no celular. O efeito Cinza (grayscale) só aplica no Desktop (lg:) -->
-                            <img src="/assets/img/me.png"
+                            <img loading="lazy" decoding="async" src="assets/img/me.png"
                                 alt="Engenheiro Eletricista Slengman"
-                                class="absolute inset-0 w-full h-full object-cover">
+                                class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105">
 
                             <!-- Overlay azul: Escondido no mobile, ativo apenas no Desktop -->
                             <div
                                 class="absolute inset-0 bg-eng-blue/10 hidden lg:block lg:group-hover:bg-transparent transition-colors duration-500">
                             </div>
                         </div>
+
+                        <!-- Selo de experiência -->
+                        <div class="float-slow absolute -bottom-8 right-4 lg:-right-8 z-20 bg-eng-orange text-white px-6 py-5 shadow-2xl shadow-orange-500/30">
+                            <p class="text-4xl md:text-5xl font-extrabold leading-none">15+</p>
+                            <p class="text-xs uppercase tracking-widest mt-2 font-semibold leading-snug">Anos de<br>experiência</p>
+                        </div>
                     </div>
 
                     <!-- Coluna de Texto -->
-                    <div class="order-1 lg:order-2 pb-12 md:pb-0" data-aos="fade-left" data-aos-duration="1000">
+                    <div class="order-1 lg:order-2 pb-12 md:pb-0" data-reveal="fade-left">
                         <h2
                             class="text-3xl md:text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight leading-tight">
                             Experiência Prática.<br><span class="text-eng-orange">Rigor Técnico.</span>
                         </h2>
-                        <div class="h-1 w-20 bg-eng-orange mb-6 md:mb-8"></div>
+                        <div class="h-1 w-20 bg-eng-orange mb-6 md:mb-8 origin-left" data-reveal="grow-x" data-delay="250"></div>
 
                         <p class="text-gray-600 leading-relaxed mb-6 text-base md:text-lg">
                             A Slengman Engenharia não nasceu apenas de conceitos teóricos, mas de mais de <strong
@@ -384,6 +880,8 @@
                             </li>
                         </ul>
                     </div>
+                </div>
+            </div>
         </section>
 
         <!-- NOVO: Seção de Projetos (Portfólio) -->
@@ -393,10 +891,10 @@
 
                 <!-- Cabeçalho da Seção -->
                 <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-12"
-                    data-aos="fade-up">
+                    data-reveal="fade-up">
                     <div class="text-center md:text-left mb-6 md:mb-0">
                         <h2 class="text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight">Serviços</h2>
-                        <div class="h-1 w-20 bg-eng-orange mx-auto md:mx-0"></div>
+                        <div class="h-1 w-20 bg-eng-orange mx-auto md:mx-0 md:origin-left" data-reveal="grow-x" data-delay="250"></div>
                     </div>
                     <a href="#contato"
                         class="hidden md:flex items-center text-eng-blue font-bold uppercase tracking-wider hover:text-eng-orange transition-colors">
@@ -413,16 +911,18 @@
                     class="flex md:grid md:grid-cols-3 gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-8 md:pb-0 hide-scrollbar cursor-grab active:cursor-grabbing pl-4 sm:pl-0 -ml-4 sm:ml-0">
 
                     <!-- Projeto 1: Termografia / Laudo -->
-                    <div class="relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg group border-b-4 border-eng-orange"
-                        data-aos="fade-up" data-aos-delay="100">
+                    <div class="lift relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg hover:shadow-2xl group border-b-4 border-eng-orange"
+                        data-reveal="fade-up" data-delay="100">
                         <!-- Substituir por foto térmica ou de inspeção -->
-                        <img src="/assets/img/termografia.png"
+                        <img loading="lazy" decoding="async" src="assets/img/termografia.png"
                             alt="Laudo Termográfico"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 z-0">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-eng-blue via-eng-blue/80 to-transparent z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                         </div>
-                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left">
+                        <span class="absolute top-6 left-8 z-20 text-sm font-bold tracking-widest text-white/70 border border-white/30 px-2 py-1 backdrop-blur-sm transition-colors duration-300 group-hover:border-eng-orange group-hover:text-eng-orange" aria-hidden="true">01</span>
+                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left transition-transform duration-500 md:translate-y-3 md:group-hover:translate-y-0">
+                            <span class="block h-0.5 w-10 bg-eng-orange mb-4 transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
                             <h4 class="text-eng-orange font-bold text-xl mb-2">Inspeção Termográfica</h4>
                             <p class="text-gray-200 text-sm leading-relaxed">Mapeamento térmico avançado e emissão de
                                 laudo de conformidade para complexos logísticos e industriais.</p>
@@ -430,16 +930,18 @@
                     </div>
 
                     <!-- Projeto 2: Projeto 3D / Executivo -->
-                    <div class="relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg group border-b-4 border-eng-orange"
-                        data-aos="fade-up" data-aos-delay="200">
+                    <div class="lift relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg hover:shadow-2xl group border-b-4 border-eng-orange"
+                        data-reveal="fade-up" data-delay="200">
                         <!-- Substituir por foto de planta no AutoCAD ou obra limpa -->
-                        <img src="/assets/img/autocad.png"
+                        <img loading="lazy" decoding="async" src="assets/img/autocad.png"
                             alt="Projeto Elétrico 3D"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 z-0">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-eng-blue via-eng-blue/80 to-transparent z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                         </div>
-                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left">
+                        <span class="absolute top-6 left-8 z-20 text-sm font-bold tracking-widest text-white/70 border border-white/30 px-2 py-1 backdrop-blur-sm transition-colors duration-300 group-hover:border-eng-orange group-hover:text-eng-orange" aria-hidden="true">02</span>
+                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left transition-transform duration-500 md:translate-y-3 md:group-hover:translate-y-0">
+                            <span class="block h-0.5 w-10 bg-eng-orange mb-4 transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
                             <h4 class="text-eng-orange font-bold text-xl mb-2">Projetos em AutoCAD</h4>
                             <p class="text-gray-200 text-sm leading-relaxed">Modelagem técnica completa em AutoCAD e
                                 compatibilização precisa para novas linhas de produção fabril.</p>
@@ -447,16 +949,18 @@
                     </div>
 
                     <!-- Projeto 3: Painel QGBT -->
-                    <div class="relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg group border-b-4 border-eng-orange"
-                        data-aos="fade-up" data-aos-delay="300">
+                    <div class="lift relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg hover:shadow-2xl group border-b-4 border-eng-orange"
+                        data-reveal="fade-up" data-delay="300">
                         <!-- Substituir por foto de um painel montado pelo seu pai -->
-                        <img src="/assets/img/qgbt.png"
+                        <img loading="lazy" decoding="async" src="assets/img/qgbt.png"
                             alt="Montagem de QGBT"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 z-0">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-eng-blue via-eng-blue/80 to-transparent z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                         </div>
-                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left">
+                        <span class="absolute top-6 left-8 z-20 text-sm font-bold tracking-widest text-white/70 border border-white/30 px-2 py-1 backdrop-blur-sm transition-colors duration-300 group-hover:border-eng-orange group-hover:text-eng-orange" aria-hidden="true">03</span>
+                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left transition-transform duration-500 md:translate-y-3 md:group-hover:translate-y-0">
+                            <span class="block h-0.5 w-10 bg-eng-orange mb-4 transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
                             <h4 class="text-eng-orange font-bold text-xl mb-2">Confecção de QGBT</h4>
                             <p class="text-gray-200 text-sm leading-relaxed">Dimensionamento, montagem sob medida e
                                 instalação de Quadro Geral de Baixa Tensão de alta performance.</p>
@@ -464,16 +968,18 @@
                     </div>
 
                     <!-- Projeto 4: Qualidade de Energia (ISSO DMI) -->
-                    <div class="relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg group border-b-4 border-eng-orange"
-                        data-aos="fade-up" data-aos-delay="400">
+                    <div class="lift relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg hover:shadow-2xl group border-b-4 border-eng-orange"
+                        data-reveal="fade-up" data-delay="100">
                         <!-- Foto sugerida: Visor de um analisador de energia, gráficos ou painel de maquinário pesado -->
-                        <img src="/assets/img/dmi.png"
+                        <img loading="lazy" decoding="async" src="assets/img/dmi.png"
                             alt="Qualidade de Energia"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 z-0">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-eng-blue via-eng-blue/80 to-transparent z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                         </div>
-                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left">
+                        <span class="absolute top-6 left-8 z-20 text-sm font-bold tracking-widest text-white/70 border border-white/30 px-2 py-1 backdrop-blur-sm transition-colors duration-300 group-hover:border-eng-orange group-hover:text-eng-orange" aria-hidden="true">04</span>
+                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left transition-transform duration-500 md:translate-y-3 md:group-hover:translate-y-0">
+                            <span class="block h-0.5 w-10 bg-eng-orange mb-4 transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
                             <h4 class="text-eng-orange font-bold text-xl mb-2">Análise de Qualidade de Energia</h4>
                             <p class="text-gray-200 text-sm leading-relaxed">Mapeamento de distúrbios com instrumentação
                                 de precisão (ISSO DMI) para correção de fator de potência e proteção de equipamentos.
@@ -482,16 +988,18 @@
                     </div>
 
                     <!-- Projeto 5: Prontuário NR-10 -->
-                    <div class="relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg group border-b-4 border-eng-orange"
-                        data-aos="fade-up" data-aos-delay="500">
+                    <div class="lift relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg hover:shadow-2xl group border-b-4 border-eng-orange"
+                        data-reveal="fade-up" data-delay="200">
                         <!-- Foto sugerida: Engenheiro preenchendo relatórios, prancheta com normas, ou inspeção visual -->
-                        <img src="/assets/img/nr10.png"
+                        <img loading="lazy" decoding="async" src="assets/img/nr10.png"
                             alt="Adequação NR-10"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 z-0">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-eng-blue via-eng-blue/80 to-transparent z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                         </div>
-                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left">
+                        <span class="absolute top-6 left-8 z-20 text-sm font-bold tracking-widest text-white/70 border border-white/30 px-2 py-1 backdrop-blur-sm transition-colors duration-300 group-hover:border-eng-orange group-hover:text-eng-orange" aria-hidden="true">05</span>
+                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left transition-transform duration-500 md:translate-y-3 md:group-hover:translate-y-0">
+                            <span class="block h-0.5 w-10 bg-eng-orange mb-4 transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
                             <h4 class="text-eng-orange font-bold text-xl mb-2">Prontuário NR-10</h4>
                             <p class="text-gray-200 text-sm leading-relaxed">Auditoria de segurança e estruturação
                                 completa do PIE, garantindo a conformidade legal e a blindagem patrimonial da sua
@@ -500,16 +1008,18 @@
                     </div>
 
                     <!-- Projeto 6: Perícia Técnica -->
-                    <div class="relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg group border-b-4 border-eng-orange"
-                        data-aos="fade-up" data-aos-delay="600">
+                    <div class="lift relative w-[85vw] sm:w-[350px] md:w-auto h-[400px] flex-none snap-center overflow-hidden shadow-lg hover:shadow-2xl group border-b-4 border-eng-orange"
+                        data-reveal="fade-up" data-delay="300">
                         <!-- Foto sugerida: Componente elétrico queimado, vistoria detalhada, microscópio/lupa -->
-                        <img src="/assets/img/pericia.png"
+                        <img loading="lazy" decoding="async" src="assets/img/pericia.png"
                             alt="Perícia Técnica"
                             class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 z-0">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-eng-blue via-eng-blue/80 to-transparent z-10 opacity-90 group-hover:opacity-100 transition-opacity duration-300">
                         </div>
-                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left">
+                        <span class="absolute top-6 left-8 z-20 text-sm font-bold tracking-widest text-white/70 border border-white/30 px-2 py-1 backdrop-blur-sm transition-colors duration-300 group-hover:border-eng-orange group-hover:text-eng-orange" aria-hidden="true">06</span>
+                        <div class="relative z-20 flex flex-col justify-end h-full p-8 text-left transition-transform duration-500 md:translate-y-3 md:group-hover:translate-y-0">
+                            <span class="block h-0.5 w-10 bg-eng-orange mb-4 transition-all duration-500 group-hover:w-20" aria-hidden="true"></span>
                             <h4 class="text-eng-orange font-bold text-xl mb-2">Perícia e Investigação</h4>
                             <p class="text-gray-200 text-sm leading-relaxed">Investigação forense minuciosa de sinistros
                                 eletromecânicos e elaboração de pareceres técnicos irrefutáveis para demandas judiciais.
@@ -520,7 +1030,7 @@
                 </div>
 
                 <!-- Botão e Indicador para Mobile -->
-                <div class="mt-8 flex flex-col items-center justify-center md:hidden" data-aos="fade-up">
+                <div class="mt-8 flex flex-col items-center justify-center md:hidden" data-reveal="fade-up">
                     <div class="text-gray-500 font-semibold text-sm flex items-center gap-2 mb-6">
                         <svg class="w-5 h-5 animate-pulse text-eng-orange" fill="none" stroke="currentColor"
                             viewBox="0 0 24 24">
@@ -540,20 +1050,20 @@
 
         <!-- NOVO: Seção de FAQ (Perguntas Frequentes) -->
         <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-            <div class="max-w-4xl mx-auto" data-aos="fade-up">
+            <div class="max-w-4xl mx-auto" data-reveal="fade-up">
                 <div class="text-center mb-12">
                     <h2 class="text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight">Dúvidas
                         Frequentes
                     </h2>
-                    <div class="h-1 w-20 bg-eng-orange mx-auto"></div>
+                    <div class="h-1 w-20 bg-eng-orange mx-auto" data-reveal="grow-x" data-delay="250"></div>
                 </div>
 
                 <div class="space-y-4">
                     <!-- Pergunta 1 -->
-                    <details class="group bg-eng-gray border-l-4 border-eng-orange p-6 shadow-sm cursor-pointer" open>
-                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none">
+                    <details class="faq-item group bg-eng-gray border-l-4 border-eng-orange p-6 shadow-sm cursor-pointer" open>
+                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none gap-4 transition-colors hover:text-eng-orange">
                             Vocês emitem ART (Anotação de Responsabilidade Técnica)?
-                            <span class="transition-transform duration-300 group-open:rotate-180 text-eng-orange">
+                            <span class="flex-shrink-0 transition-transform duration-500 group-open:rotate-180 text-eng-orange">
                                 <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
                                     width="24">
                                     <path d="M6 9l6 6 6-6"></path>
@@ -568,10 +1078,10 @@
                     </details>
 
                     <!-- Pergunta 2 -->
-                    <details class="group bg-eng-gray border-l-4 border-eng-blue p-6 shadow-sm cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none">
+                    <details class="faq-item group bg-eng-gray border-l-4 border-eng-blue p-6 shadow-sm cursor-pointer">
+                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none gap-4 transition-colors hover:text-eng-orange">
                             Como vocês ajudam empresas a ficarem em conformidade com as normas de segurança elétrica?
-                            <span class="transition-transform duration-300 group-open:rotate-180 text-eng-orange">
+                            <span class="flex-shrink-0 transition-transform duration-500 group-open:rotate-180 text-eng-orange">
                                 <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
                                     width="24">
                                     <path d="M6 9l6 6 6-6"></path>
@@ -587,10 +1097,10 @@
                     </details>
 
                     <!-- Pergunta 3 -->
-                    <details class="group bg-eng-gray border-l-4 border-eng-blue p-6 shadow-sm cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none">
+                    <details class="faq-item group bg-eng-gray border-l-4 border-eng-blue p-6 shadow-sm cursor-pointer">
+                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none gap-4 transition-colors hover:text-eng-orange">
                             Vocês atendem fora da Grande São Paulo?
-                            <span class="transition-transform duration-300 group-open:rotate-180 text-eng-orange">
+                            <span class="flex-shrink-0 transition-transform duration-500 group-open:rotate-180 text-eng-orange">
                                 <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
                                     width="24">
                                     <path d="M6 9l6 6 6-6"></path>
@@ -615,14 +1125,14 @@
                 <div class="text-center mb-12">
                     <h2 class="text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight">Solicite um
                         Orçamento</h2>
-                    <div class="h-1 w-20 bg-eng-orange mx-auto mb-4"></div>
+                    <div class="h-1 w-20 bg-eng-orange mx-auto mb-4" data-reveal="grow-x" data-delay="250"></div>
                     <p class="text-gray-600">Preencha os dados abaixo e nossa equipe técnica entrará em contato.
                     </p>
                 </div>
 
-                <div class="bg-white shadow-xl flex flex-col md:flex-row overflow-hidden border-t-4 border-eng-orange">
+                <div class="bg-white shadow-xl flex flex-col md:flex-row overflow-hidden border-t-4 border-eng-orange" data-reveal="fade-up">
                     <!-- Informações de Contato Lateral -->
-                    <div class="bg-eng-blue text-white p-10 md:w-1/3 flex flex-col justify-center">
+                    <div class="blueprint bg-eng-blue text-white p-10 md:w-1/3 flex flex-col justify-center">
                         <h3 class="text-2xl font-bold mb-6 text-eng-orange">Informações</h3>
                         <ul class="space-y-6">
                             <li class="flex items-start">
@@ -646,8 +1156,19 @@
                                         d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                                 </svg>
                                 <div>
-                                    <p class="font-bold">Telefone</p>
-                                    <p class="text-gray-400 text-sm">(11) 91225-0131</p>
+                                    <p class="font-bold">Telefone / WhatsApp</p>
+                                    <a href="tel:+5511912250131"
+                                        class="text-gray-400 text-sm hover:text-eng-orange transition-colors">(11)
+                                        91225-0131</a>
+                                    <a href="https://wa.me/5511912250131?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento."
+                                        target="_blank" rel="noopener"
+                                        class="mt-2 flex w-fit items-center gap-2 text-sm font-semibold text-white bg-green-600 hover:bg-green-700 px-3 py-1.5 transition-colors">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path
+                                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                        </svg>
+                                        Chamar no WhatsApp
+                                    </a>
                                 </div>
                             </li>
                             <li class="flex items-start">
@@ -658,7 +1179,8 @@
                                 </svg>
                                 <div>
                                     <p class="font-bold">E-mail</p>
-                                    <p class="text-gray-400 text-sm">contato@slengman.com.br</p>
+                                    <a href="mailto:contato@slengman.com.br"
+                                        class="text-gray-400 text-sm hover:text-eng-orange transition-colors break-all">contato@slengman.com.br</a>
                                 </div>
                             </li>
                         </ul>
@@ -673,7 +1195,7 @@
                                 <div>
                                     <label for="nome" class="block text-sm font-semibold text-gray-700 mb-2">Nome /
                                         Empresa</label>
-                                    <input type="text" id="nome" name="nome"
+                                    <input type="text" id="nome" name="nome" autocomplete="organization"
                                         class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent"
                                         placeholder="Sua Empresa" required>
                                 </div>
@@ -681,7 +1203,7 @@
                                     <label for="cnpj" class="block text-sm font-semibold text-gray-700 mb-2">
                                         CNPJ <span class="font-normal text-gray-400">(opcional)</span>
                                     </label>
-                                    <input type="text" id="cnpj" name="cnpj"
+                                    <input type="text" id="cnpj" name="cnpj" inputmode="numeric" maxlength="18"
                                         class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent"
                                         placeholder="00.000.000/0000-00">
                                 </div>
@@ -691,7 +1213,7 @@
                                 <div>
                                     <label for="email"
                                         class="block text-sm font-semibold text-gray-700 mb-2">E-mail</label>
-                                    <input type="email" id="email" name="email"
+                                    <input type="email" id="email" name="email" autocomplete="email"
                                         class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent"
                                         placeholder="contato@empresa.com" required>
                                 </div>
@@ -701,10 +1223,14 @@
                                     <select id="servico" name="servico"
                                         class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent text-gray-600">
                                         <option value="" disabled selected>Selecione uma opção</option>
-                                        <option value="projeto">Projeto Elétrico</option>
-                                        <option value="laudo">Laudo Técnico / Vistoria</option>
-                                        <option value="gerenciamento">Gerenciamento de Obra</option>
-                                        <option value="outro">Outros / Dúvidas</option>
+                                        <option>Laudo Técnico / Inspeção</option>
+                                        <option>Inspeção Termográfica</option>
+                                        <option>Projeto Elétrico (AutoCAD)</option>
+                                        <option>Montagem de QGBT</option>
+                                        <option>Análise de Qualidade de Energia</option>
+                                        <option>Prontuário NR-10</option>
+                                        <option>Perícia Técnica</option>
+                                        <option>Outros / Dúvidas</option>
                                     </select>
                                 </div>
                             </div>
@@ -718,8 +1244,8 @@
                             </div>
 
                             <div>
-                                <button type="submit"
-                                    class="w-full bg-eng-blue hover:bg-eng-dark text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors shadow-md">
+                                <button type="submit" id="btn-enviar"
+                                    class="btn-shine w-full bg-eng-blue hover:bg-eng-orange text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors shadow-md disabled:opacity-60 disabled:cursor-wait">
                                     Enviar Solicitação
                                 </button>
                             </div>
@@ -729,7 +1255,7 @@
             </div>
         </section>
         <!-- MODAL SUCESSO -->
-        <div id="modal-sucesso" style="display:none;"
+        <div id="modal-sucesso" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="modal-sucesso-titulo"
             class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
             <div class="bg-white w-full max-w-sm p-8 text-center border-t-4 border-eng-orange">
                 <div class="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center mx-auto mb-4">
@@ -738,12 +1264,12 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
-                <h3 class="text-xl font-bold text-eng-blue mb-2">Solicitação enviada!</h3>
+                <h3 id="modal-sucesso-titulo" class="text-xl font-bold text-eng-blue mb-2">Solicitação enviada!</h3>
                 <div class="h-1 w-10 bg-eng-orange mx-auto mb-4"></div>
                 <p class="text-gray-500 text-sm leading-relaxed mb-6">
                     Nossa equipe técnica entrará em contato em breve. Obrigado pelo interesse na Slengman Engenharia.
                 </p>
-                <button onclick="fecharModal('modal-sucesso')"
+                <button type="button" onclick="fecharModal('modal-sucesso')"
                     class="w-full bg-eng-blue hover:bg-eng-orange text-white font-bold py-3 uppercase tracking-wide transition-colors">
                     Fechar
                 </button>
@@ -751,7 +1277,7 @@
         </div>
 
         <!-- MODAL ERRO -->
-        <div id="modal-erro" style="display:none;"
+        <div id="modal-erro" style="display:none;" role="alertdialog" aria-modal="true" aria-labelledby="modal-erro-titulo"
             class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
             <div class="bg-white w-full max-w-sm p-8 text-center border-t-4 border-red-600">
                 <div class="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
@@ -761,12 +1287,12 @@
                             d="M12 9v4m0 4h.01M12 3a9 9 0 100 18A9 9 0 0012 3z" />
                     </svg>
                 </div>
-                <h3 class="text-xl font-bold text-red-600 mb-2">Algo deu errado</h3>
+                <h3 id="modal-erro-titulo" class="text-xl font-bold text-red-600 mb-2">Algo deu errado</h3>
                 <div class="h-1 w-10 bg-red-600 mx-auto mb-4"></div>
                 <p class="text-gray-500 text-sm leading-relaxed mb-6">
                     Não foi possível enviar sua mensagem. Tente novamente ou fale conosco pelo WhatsApp.
                 </p>
-                <button onclick="fecharModal('modal-erro')"
+                <button type="button" onclick="fecharModal('modal-erro')"
                     class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 uppercase tracking-wide transition-colors">
                     Tentar novamente
                 </button>
@@ -776,17 +1302,15 @@
 
     </main>
 
-    <!-- AOS JS (Para rodar as animações) -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <!-- Rodapé e Contatos -->
-    <footer id="contato" class="bg-eng-blue text-white border-t-8 border-eng-dark">
+    <footer class="blueprint bg-eng-blue text-white border-t-8 border-eng-dark">
     
         <div
             class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
 
             <!-- Sobre / Logo -->
             <div class="flex flex-col items-center md:items-start">
-                <img src="/assets/img/slengman_logo_footer.png" alt="Slengman Engenharia"
+                <img loading="lazy" decoding="async" src="assets/img/slengman_logo_footer.png" alt="Slengman Engenharia"
                     class="h-12 w-auto mb-6">
                 <p class="text-gray-400 text-sm leading-relaxed mb-4">
                     Especialistas em prover soluções de engenharia com foco absoluto na segurança e viabilidade técnica
@@ -803,14 +1327,15 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                         </svg>
-                        (11) 91225-0131
+                        <a href="tel:+5511912250131" class="hover:text-eng-orange transition-colors">(11) 91225-0131</a>
                     </li>
                     <li class="flex items-center justify-center md:justify-start gap-3">
                         <svg class="w-5 h-5 text-eng-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
-                        contato@slengman.com.br
+                        <a href="mailto:contato@slengman.com.br"
+                            class="hover:text-eng-orange transition-colors">contato@slengman.com.br</a>
                     </li>
                 </ul>
             </div>
@@ -820,7 +1345,8 @@
                 <h4 class="font-bold text-xl uppercase tracking-wider mb-6 text-eng-orange">Siga-nos</h4>
                 <div class="flex justify-center md:justify-start gap-4">
                     <!-- Instagram -->
-                    <a href="https://www.instagram.com/slengman_engenharia/" target="_blank"
+                    <a href="https://www.instagram.com/slengman_engenharia/" target="_blank" rel="noopener"
+                        aria-label="Instagram da Slengman Engenharia"
                         class="bg-eng-dark p-3 hover:bg-eng-orange transition-colors flex items-center justify-center">
                         <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path fill-rule="evenodd"
@@ -828,12 +1354,13 @@
                                 clip-rule="evenodd" />
                         </svg>
                     </a>
-                    <!-- LinkedIn -->
-                    <a href="#"
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/5511912250131" target="_blank" rel="noopener"
+                        aria-label="WhatsApp da Slengman Engenharia"
                         class="bg-eng-dark p-3 hover:bg-eng-orange transition-colors flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                         </svg>
                     </a>
                 </div>
@@ -841,28 +1368,72 @@
         </div>
 
         <div class="bg-eng-dark py-4 text-center">
-            <p class="text-gray-500 text-xs tracking-widest uppercase">© 2026 Slengman Engenharia. Todos os direitos
+            <p class="text-gray-500 text-xs tracking-widest uppercase">© <span id="ano-atual">2026</span> Slengman Engenharia. Todos os direitos
                 reservados.</p>
         </div>
     </footer>
-    <script src="/assets/js/menu.js"></script>
+    <script src="assets/js/menu.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         emailjs.init("5-bF1sutsyMab8zYT");
 
+        document.getElementById('ano-atual').textContent = new Date().getFullYear();
+
+        let ultimoFoco = null;
+
+        function abrirModal(id) {
+            ultimoFoco = document.activeElement;
+            const modal = document.getElementById(id);
+            modal.style.display = 'flex';
+            modal.querySelector('button').focus();
+        }
+
         function fecharModal(id) {
             document.getElementById(id).style.display = 'none';
+            if (ultimoFoco) ultimoFoco.focus();
         }
+
+        // Fecha modais com Esc ou clicando fora da caixa
+        ['modal-sucesso', 'modal-erro'].forEach((id) => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) fecharModal(id);
+            });
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            ['modal-sucesso', 'modal-erro'].forEach((id) => {
+                if (document.getElementById(id).style.display !== 'none') fecharModal(id);
+            });
+        });
+
+        // Máscara simples de CNPJ (00.000.000/0000-00)
+        document.getElementById('cnpj').addEventListener('input', (e) => {
+            const d = e.target.value.replace(/\D/g, '').slice(0, 14);
+            e.target.value = d
+                .replace(/^(\d{2})(\d)/, '$1.$2')
+                .replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3')
+                .replace(/\.(\d{3})(\d)/, '.$1/$2')
+                .replace(/(\d{4})(\d)/, '$1-$2');
+        });
 
         function enviarEmail(e) {
             e.preventDefault();
+            const botao = document.getElementById('btn-enviar');
+            const textoOriginal = botao.textContent;
+            botao.disabled = true;
+            botao.textContent = 'Enviando...';
+
             emailjs.sendForm("service_0atpkxp", "template_x68uc0u", "#form-orcamento")
                 .then(() => {
                     document.getElementById('form-orcamento').reset();
-                    document.getElementById('modal-sucesso').style.display = 'flex';
+                    abrirModal('modal-sucesso');
                 })
                 .catch(() => {
-                    document.getElementById('modal-erro').style.display = 'flex';
+                    abrirModal('modal-erro');
+                })
+                .finally(() => {
+                    botao.disabled = false;
+                    botao.textContent = textoOriginal;
                 });
         }
     </script>
