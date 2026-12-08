@@ -34,7 +34,7 @@ document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isMenuOpen) setMenu(false);
 });
 
-window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
     if (e.matches && isMenuOpen) setMenu(false);
 });
 
