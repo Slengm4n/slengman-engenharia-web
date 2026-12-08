@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="assets/img/favicon.png">
     <title>Slengman Engenharia | Laudos, Projetos e Perícia Elétrica</title>
     <meta name="description"
-        content="Engenharia elétrica em Poá e Grande São Paulo: laudos técnicos, termografia, prontuário NR-10, projetos em AutoCAD, montagem de QGBT, qualidade de energia e perícia técnica com ART.">
+        content="Engenharia elétrica em Poá, Suzano, Mogi das Cruzes, Ferraz, Itaquá e Grande São Paulo: laudos para AVCB, SPDA, termografia, prontuário NR-10, painéis e QGBT, automação com CLP, manutenção, carregadores de carro elétrico e perícia técnica com ART.">
     <meta name="theme-color" content="#0b132b">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
@@ -530,11 +530,15 @@
             </a>
 
             <!-- Menu Desktop -->
-            <nav class="hidden md:flex items-center space-x-8">
+            <nav class="hidden lg:flex items-center space-x-8">
                 <a href="#sobre"
                     class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Sobre</a>
                 <a href="#servicos"
                     class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Serviços</a>
+                <a href="#atendimento"
+                    class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Para quem</a>
+                <a href="#normas"
+                    class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">Normas</a>
                 <a href="#faq"
                     class="nav-link text-eng-blue hover:text-eng-orange font-semibold transition-colors uppercase text-sm tracking-wider">FAQ</a>
                 <a href="#contato"
@@ -544,7 +548,7 @@
             </nav>
 
             <!-- Botão Menu Mobile -->
-            <div class="md:hidden flex items-center z-50">
+            <div class="lg:hidden flex items-center z-50">
                 <button id="mobile-menu-button" type="button" aria-label="Abrir menu" aria-expanded="false"
                     aria-controls="mobile-menu"
                     class="text-eng-blue hover:text-eng-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-eng-orange">
@@ -559,12 +563,14 @@
 
         <!-- Dropdown Menu Mobile -->
         <div id="mobile-menu"
-            class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden pt-24 flex flex-col items-center space-y-6 border-t-4 border-eng-orange shadow-2xl">
+            class="fixed inset-0 bg-white z-40 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden pt-24 pb-10 overflow-y-auto flex flex-col items-center space-y-6 border-t-4 border-eng-orange shadow-2xl">
             <a href="#sobre" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Sobre a
                 Empresa</a>
             <a href="#especialidades"
                 class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Especialidades</a>
             <a href="#servicos" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Serviços</a>
+            <a href="#atendimento" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Para quem atendemos</a>
+            <a href="#normas" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Normas</a>
             <a href="#faq" class="mobile-link text-xl text-eng-blue font-bold uppercase tracking-wide">Dúvidas (FAQ)</a>
             <a href="#contato"
                 class="mobile-link mt-4 bg-eng-orange text-white px-8 py-4 font-bold uppercase tracking-wider text-lg w-3/4 text-center">Fale
@@ -1048,6 +1054,139 @@
             </div>
         </section>
 
+        <!-- SEÇÃO PARA QUEM ATENDEMOS (oferta por tipo de cliente) -->
+        <section id="atendimento" class="py-24 px-4 sm:px-6 lg:px-8 bg-eng-gray">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-14" data-reveal="fade-up">
+                    <h2 class="text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight">Para quem atendemos</h2>
+                    <div class="h-1 w-20 bg-eng-orange mx-auto mb-6" data-reveal="grow-x" data-delay="250"></div>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Cada atendimento começa com uma visita técnica e termina com um
+                        plano de manutenção, para a instalação não voltar a dar problema.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Indústrias -->
+                    <article class="lift bg-white p-8 border-t-4 border-eng-orange shadow-md hover:shadow-2xl flex flex-col" data-reveal="fade-up" data-delay="100">
+                        <p class="text-eng-orange font-bold text-sm uppercase tracking-wider mb-2">Indústrias e fábricas</p>
+                        <h3 class="font-bold text-2xl text-eng-blue mb-4">Painéis e automação</h3>
+                        <ul class="text-gray-600 text-sm space-y-2 list-disc pl-5 flex-grow">
+                            <li>Montagem e reforma de painéis e QGBT</li>
+                            <li>Automação com CLP</li>
+                            <li>Manutenção preventiva e corretiva</li>
+                            <li>Prontuário e adequação à NR-10</li>
+                        </ul>
+                        <p class="mt-6 pt-4 border-t border-gray-200 text-sm text-eng-blue"><strong>Para começar:</strong> checklist elétrico da planta sem custo</p>
+                    </article>
+
+                    <!-- Condomínios -->
+                    <article class="lift bg-white p-8 border-t-4 border-eng-orange shadow-md hover:shadow-2xl flex flex-col" data-reveal="fade-up" data-delay="200">
+                        <p class="text-eng-orange font-bold text-sm uppercase tracking-wider mb-2">Condomínios</p>
+                        <h3 class="font-bold text-2xl text-eng-blue mb-4">Laudos e manutenção</h3>
+                        <ul class="text-gray-600 text-sm space-y-2 list-disc pl-5 flex-grow">
+                            <li>Laudo das instalações elétricas para o AVCB</li>
+                            <li>Inspeção do para-raios (SPDA)</li>
+                            <li>Contrato de manutenção das áreas comuns</li>
+                            <li>Estudo de carga para carregadores de carro elétrico</li>
+                        </ul>
+                        <p class="mt-6 pt-4 border-t border-gray-200 text-sm text-eng-blue"><strong>Para começar:</strong> vistoria inicial das áreas comuns</p>
+                    </article>
+
+                    <!-- Comércios -->
+                    <article class="lift bg-white p-8 border-t-4 border-eng-orange shadow-md hover:shadow-2xl flex flex-col" data-reveal="fade-up" data-delay="300">
+                        <p class="text-eng-orange font-bold text-sm uppercase tracking-wider mb-2">Comércios</p>
+                        <h3 class="font-bold text-2xl text-eng-blue mb-4">Energia sem susto</h3>
+                        <ul class="text-gray-600 text-sm space-y-2 list-disc pl-5 flex-grow">
+                            <li>Quadros de distribuição e adequações</li>
+                            <li>Manutenção semestral</li>
+                            <li>Laudo elétrico para o AVCB da loja</li>
+                            <li>Projetos para reforma e ampliação</li>
+                        </ul>
+                        <p class="mt-6 pt-4 border-t border-gray-200 text-sm text-eng-blue"><strong>Para começar:</strong> visita técnica com orçamento</p>
+                    </article>
+
+                    <!-- Residências -->
+                    <article class="lift bg-white p-8 border-t-4 border-eng-orange shadow-md hover:shadow-2xl flex flex-col" data-reveal="fade-up" data-delay="400">
+                        <p class="text-eng-orange font-bold text-sm uppercase tracking-wider mb-2">Residências</p>
+                        <h3 class="font-bold text-2xl text-eng-blue mb-4">Projetos e reformas</h3>
+                        <ul class="text-gray-600 text-sm space-y-2 list-disc pl-5 flex-grow">
+                            <li>Projeto elétrico de reforma ou construção</li>
+                            <li>Troca de quadro e disjuntores</li>
+                            <li>Circuitos para chuveiro, ar-condicionado e forno</li>
+                            <li>Ponto de recarga para carro elétrico</li>
+                        </ul>
+                        <p class="mt-6 pt-4 border-t border-gray-200 text-sm text-eng-blue"><strong>Para começar:</strong> visita de avaliação</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO NORMAS (o que a lei exige) -->
+        <section id="normas" class="blueprint py-24 px-4 sm:px-6 lg:px-8 bg-eng-blue text-white">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
+                <div class="lg:col-span-2" data-reveal="fade-right">
+                    <h2 class="text-3xl md:text-4xl font-extrabold uppercase tracking-tight leading-tight mb-4">O que a lei já
+                        exige da <span class="text-eng-orange">sua instalação</span></h2>
+                    <div class="h-1 w-20 bg-eng-orange mb-6 origin-left" data-reveal="grow-x" data-delay="250"></div>
+                    <p class="text-gray-300 leading-relaxed mb-8">Muitas empresas e condomínios só descobrem uma pendência na
+                        fiscalização ou na renovação do AVCB. Verificar antes sai mais barato.</p>
+                    <a href="#contato"
+                        class="btn-shine inline-flex items-center gap-3 bg-eng-orange hover:bg-orange-600 text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors shadow-lg shadow-orange-500/30">
+                        Agendar uma vistoria
+                    </a>
+                </div>
+                <dl class="lg:col-span-3 divide-y divide-white/15 border-y border-white/15" data-reveal="fade-left">
+                    <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-6">
+                        <dt class="text-2xl font-extrabold text-eng-orange">NR-10</dt>
+                        <dd class="text-gray-200 leading-relaxed">Estabelecimentos com carga instalada acima de 75 kW devem manter
+                            o Prontuário de Instalações Elétricas, com documentos elaborados por profissional habilitado.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-6">
+                        <dt class="text-2xl font-extrabold text-eng-orange">AVCB</dt>
+                        <dd class="text-gray-200 leading-relaxed">A vistoria do Corpo de Bombeiros pede o laudo das instalações
+                            elétricas do condomínio ou do comércio.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-6">
+                        <dt class="text-2xl font-extrabold text-eng-orange">NBR 5419</dt>
+                        <dd class="text-gray-200 leading-relaxed">O para-raios (SPDA) precisa de inspeção periódica, com relatório
+                            técnico e ART.</dd>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 py-6">
+                        <dt class="text-2xl font-extrabold text-eng-orange">Lei 18.403</dt>
+                        <dd class="text-gray-200 leading-relaxed">Em São Paulo, o morador tem direito a instalar carregador de
+                            carro elétrico no condomínio; a instalação exige profissional habilitado e ART.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- SEÇÃO COMO FUNCIONA -->
+        <section id="como-funciona" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+            <div class="max-w-7xl mx-auto">
+                <div class="text-center mb-14" data-reveal="fade-up">
+                    <h2 class="text-4xl font-extrabold text-eng-blue mb-4 uppercase tracking-tight">Como funciona</h2>
+                    <div class="h-1 w-20 bg-eng-orange mx-auto" data-reveal="grow-x" data-delay="250"></div>
+                </div>
+                <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <li class="border-t-4 border-eng-orange pt-6" data-reveal="fade-up" data-delay="100">
+                        <h3 class="font-bold text-xl text-eng-blue mb-2">Você chama</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Pelo formulário ou pelo WhatsApp, contando o que precisa.</p>
+                    </li>
+                    <li class="border-t-4 border-eng-orange pt-6" data-reveal="fade-up" data-delay="200">
+                        <h3 class="font-bold text-xl text-eng-blue mb-2">Visita técnica</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Avaliamos a instalação no local e listamos o que precisa de atenção.</p>
+                    </li>
+                    <li class="border-t-4 border-eng-orange pt-6" data-reveal="fade-up" data-delay="300">
+                        <h3 class="font-bold text-xl text-eng-blue mb-2">Orçamento</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Proposta por escrito, com prazo e o que está incluído.</p>
+                    </li>
+                    <li class="border-t-4 border-eng-orange pt-6" data-reveal="fade-up" data-delay="400">
+                        <h3 class="font-bold text-xl text-eng-blue mb-2">Execução e ART</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">Serviço feito, documentação entregue e plano de manutenção sugerido.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
         <!-- NOVO: Seção de FAQ (Perguntas Frequentes) -->
         <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
             <div class="max-w-4xl mx-auto" data-reveal="fade-up">
@@ -1113,6 +1252,51 @@
                             metropolitana e interior. Para projetos e laudos específicos em outros estados,
                             favor nos
                             consultar via formulário ou WhatsApp.
+                        </div>
+                    </details>
+                    <!-- Pergunta 4 -->
+                    <details class="faq-item group bg-eng-gray border-l-4 border-eng-blue p-6 shadow-sm cursor-pointer">
+                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none gap-4 transition-colors hover:text-eng-orange">
+                            O condomínio precisa de laudo elétrico para renovar o AVCB?
+                            <span class="flex-shrink-0 transition-transform duration-500 group-open:rotate-180 text-eng-orange">
+                                <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                                    width="24">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="text-gray-600 mt-4 leading-relaxed border-t border-gray-300 pt-4">
+                            Sim. A vistoria do Corpo de Bombeiros pede o laudo das instalações elétricas das áreas comuns. Fazemos a vistoria, listamos as adequações necessárias e emitimos o laudo com ART.
+                        </div>
+                    </details>
+                    <!-- Pergunta 5 -->
+                    <details class="faq-item group bg-eng-gray border-l-4 border-eng-blue p-6 shadow-sm cursor-pointer">
+                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none gap-4 transition-colors hover:text-eng-orange">
+                            Vocês instalam carregador de carro elétrico em condomínio?
+                            <span class="flex-shrink-0 transition-transform duration-500 group-open:rotate-180 text-eng-orange">
+                                <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                                    width="24">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="text-gray-600 mt-4 leading-relaxed border-t border-gray-300 pt-4">
+                            Sim. Fazemos o estudo de carga do prédio, o projeto e a instalação do ponto de recarga com ART, como exige a Lei estadual 18.403/26 e as normas da ABNT.
+                        </div>
+                    </details>
+                    <!-- Pergunta 6 -->
+                    <details class="faq-item group bg-eng-gray border-l-4 border-eng-blue p-6 shadow-sm cursor-pointer">
+                        <summary class="flex justify-between items-center font-bold text-lg text-eng-blue outline-none gap-4 transition-colors hover:text-eng-orange">
+                            Fazem contrato de manutenção preventiva?
+                            <span class="flex-shrink-0 transition-transform duration-500 group-open:rotate-180 text-eng-orange">
+                                <svg fill="none" height="24" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                                    width="24">
+                                    <path d="M6 9l6 6 6-6"></path>
+                                </svg>
+                            </span>
+                        </summary>
+                        <div class="text-gray-600 mt-4 leading-relaxed border-t border-gray-300 pt-4">
+                            Sim. Para indústrias, comércios e condomínios montamos um plano de manutenção preventiva com visitas periódicas, que reduz paradas e falhas inesperadas.
                         </div>
                     </details>
                 </div>
@@ -1218,29 +1402,68 @@
                                         placeholder="contato@empresa.com" required>
                                 </div>
                                 <div>
-                                    <label for="servico" class="block text-sm font-semibold text-gray-700 mb-2">Tipo de
-                                        Serviço</label>
-                                    <select id="servico" name="servico"
+                                    <label for="telefone" class="block text-sm font-semibold text-gray-700 mb-2">Telefone /
+                                        WhatsApp</label>
+                                    <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel"
+                                        maxlength="15" class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent"
+                                        placeholder="(11) 90000-0000" required>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="tipo_cliente" class="block text-sm font-semibold text-gray-700 mb-2">Tipo de
+                                        cliente</label>
+                                    <select id="tipo_cliente" name="tipo_cliente" required
                                         class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent text-gray-600">
                                         <option value="" disabled selected>Selecione uma opção</option>
-                                        <option>Laudo Técnico / Inspeção</option>
-                                        <option>Inspeção Termográfica</option>
-                                        <option>Projeto Elétrico (AutoCAD)</option>
-                                        <option>Montagem de QGBT</option>
-                                        <option>Análise de Qualidade de Energia</option>
-                                        <option>Prontuário NR-10</option>
-                                        <option>Perícia Técnica</option>
-                                        <option>Outros / Dúvidas</option>
+                                        <option>Indústria</option>
+                                        <option>Condomínio</option>
+                                        <option>Administradora de condomínios</option>
+                                        <option>Comércio</option>
+                                        <option>Residência</option>
                                     </select>
+                                </div>
+                                <div>
+                                    <label for="cidade" class="block text-sm font-semibold text-gray-700 mb-2">Cidade /
+                                        bairro</label>
+                                    <input type="text" id="cidade" name="cidade" autocomplete="address-level2"
+                                        class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent"
+                                        placeholder="Ex.: Poá, Centro" required>
                                 </div>
                             </div>
 
                             <div>
-                                <label for="mensagem" class="block text-sm font-semibold text-gray-700 mb-2">Detalhes do
+                                <label for="servico" class="block text-sm font-semibold text-gray-700 mb-2">Tipo de
+                                    Serviço</label>
+                                <select id="servico" name="servico" required
+                                    class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent text-gray-600">
+                                    <option value="" disabled selected>Selecione uma opção</option>
+                                    <option>Laudo Técnico / Inspeção</option>
+                                    <option>Laudo elétrico para AVCB</option>
+                                    <option>Inspeção de para-raios (SPDA)</option>
+                                    <option>Inspeção Termográfica</option>
+                                    <option>Projeto Elétrico (AutoCAD)</option>
+                                    <option>Montagem de QGBT / painel</option>
+                                    <option>Automação com CLP</option>
+                                    <option>Manutenção preventiva</option>
+                                    <option>Manutenção corretiva (urgente)</option>
+                                    <option>Carregador de carro elétrico</option>
+                                    <option>Análise de Qualidade de Energia</option>
+                                    <option>Prontuário NR-10</option>
+                                    <option>Perícia Técnica</option>
+                                    <option>Outros / Dúvidas</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="detalhes" class="block text-sm font-semibold text-gray-700 mb-2">Detalhes do
                                     Projeto</label>
-                                <textarea id="mensagem" name="mensagem" rows="4"
+                                <textarea id="detalhes" name="detalhes" rows="4"
                                     class="w-full px-4 py-3 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-eng-orange focus:border-transparent resize-none"
                                     placeholder="Descreva brevemente a sua necessidade..."></textarea>
+                                <!-- Resumo completo do pedido: mantém o campo "mensagem" que o template do EmailJS já usa -->
+                                <input type="hidden" id="mensagem" name="mensagem">
                             </div>
 
                             <div>
@@ -1248,6 +1471,11 @@
                                     class="btn-shine w-full bg-eng-blue hover:bg-eng-orange text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors shadow-md disabled:opacity-60 disabled:cursor-wait">
                                     Enviar Solicitação
                                 </button>
+                                <button type="button" id="btn-whatsapp"
+                                    class="mt-3 w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 uppercase tracking-wide transition-colors">
+                                    Prefiro enviar pelo WhatsApp
+                                </button>
+                                <p id="form-aviso" class="mt-3 text-sm text-red-600 min-h-[1.25rem]" role="alert"></p>
                             </div>
                         </form>
                     </div>
@@ -1372,6 +1600,12 @@
                 reservados.</p>
         </div>
     </footer>
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/5511912250131?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento."
+        target="_blank" rel="noopener" aria-label="Falar com a Slengman Engenharia no WhatsApp"
+        class="fixed bottom-5 right-5 z-40 flex items-center justify-center w-14 h-14 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-xl shadow-green-900/30 transition-transform hover:scale-110">
+        <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
     <script src="assets/js/menu.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
@@ -1416,8 +1650,48 @@
                 .replace(/(\d{4})(\d)/, '$1-$2');
         });
 
+        // Máscara de telefone: (11) 91234-5678
+        document.getElementById('telefone').addEventListener('input', (e) => {
+            const d = e.target.value.replace(/\D/g, '').slice(0, 11);
+            e.target.value = d
+                .replace(/^(\d{2})(\d)/, '($1) $2')
+                .replace(/(\d)(\d{4})$/, '$1-$2');
+        });
+
+        // Junta todos os campos num texto só (usado no e-mail e no WhatsApp)
+        function resumoPedido() {
+            const v = (id) => document.getElementById(id).value.trim();
+            const linhas = [
+                'Nome / Empresa: ' + v('nome'),
+                v('cnpj') && 'CNPJ: ' + v('cnpj'),
+                v('email') && 'E-mail: ' + v('email'),
+                v('telefone') && 'Telefone / WhatsApp: ' + v('telefone'),
+                'Tipo de cliente: ' + v('tipo_cliente'),
+                'Cidade / bairro: ' + v('cidade'),
+                'Serviço: ' + v('servico'),
+                v('detalhes') && '\nDetalhes: ' + v('detalhes')
+            ];
+            return linhas.filter(Boolean).join('\n');
+        }
+
+        // Envio alternativo pelo WhatsApp com o pedido já preenchido
+        document.getElementById('btn-whatsapp').addEventListener('click', () => {
+            const obrigatorios = ['nome', 'tipo_cliente', 'cidade', 'servico'];
+            const faltando = obrigatorios.filter((id) => !document.getElementById(id).value.trim());
+            const aviso = document.getElementById('form-aviso');
+            if (faltando.length) {
+                aviso.textContent = 'Preencha nome, tipo de cliente, cidade e serviço para enviar pelo WhatsApp.';
+                document.getElementById(faltando[0]).focus();
+                return;
+            }
+            aviso.textContent = '';
+            const texto = 'Olá! Gostaria de solicitar um orçamento.\n\n' + resumoPedido() + '\n\n(enviado pelo site)';
+            window.open('https://wa.me/5511912250131?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+        });
+
         function enviarEmail(e) {
             e.preventDefault();
+            document.getElementById('mensagem').value = resumoPedido();
             const botao = document.getElementById('btn-enviar');
             const textoOriginal = botao.textContent;
             botao.disabled = true;
